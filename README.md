@@ -54,7 +54,3 @@ The first such loss in this family occurs at nine views. The [worked example](ex
 [Data dictionary](DATA.md) describes every input. The [profile histogram](profiles.csv) uses only integer game parameters, abstract output classes and frequencies. It contains no subject or audit keys. The reader can recompute the worst-case budgets without access to biometric recordings. The observed simulated trajectory lengths and sensitivity counts are supplied as aggregates. Rebuilding nominations or individual reviewer transcripts from those summaries is outside the scope of this package.
 
 The seven root checks require no identities, signals, trial metadata, linkage keys, individual predictions, reviewer records or network access. The algorithms assume a specified acquisition and explicit error limits. A successful calculation cannot establish that a deployment meets those limits.
-
-## Reproducibility
-
-The reference runs used Python 3.12.14 and NumPy 2.3.5. For a reproducible citation, record the full commit hash and the file or table of interest. The scripts perform no training or downloading. Code generation and numerical checks used OpenAI Codex.
