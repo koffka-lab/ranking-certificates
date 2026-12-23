@@ -1,0 +1,5 @@
+design,target,audits,disputed,initial,optimal_depth,count_depth,batch_size,optimal_used,count_used,coordinate_used,fixed_used,lost_at_eight,strict_reversal
+ordinary,panel,512,77,6693888,293,293,293,265,265,265,265,233,33
+ordinary,pooled,512,0,6693888,0,0,0,0,0,0,0,2,1
+targeted,panel,375,272,8086699,1611,1611,1739,915,906,881,973,279,14
+targeted,pooled,375,7,8086699,41,41,48,15,13,13,19,7,6

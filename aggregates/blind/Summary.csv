@@ -1,0 +1,15 @@
+condition,policy,Rows,trials,paid,joint,wrong,pooled,poolWrong
+altered,envelope,130,8190,13165750,0,0,0,0
+altered,fixed,130,8190,13165750,0,0,0,0
+altered,late,130,8190,13165750,8190,8190,8190,3120
+altered,locate,130,8190,13165750,4663,0,5030,0
+altered,original,130,8190,13165750,1846,0,2519,0
+altered,split,130,8190,13165750,4173,0,4647,0
+altered,trust,130,8190,13165750,1513,836,1513,340
+control,envelope,130,2730,4094870,0,0,0,0
+control,fixed,130,2730,4094870,0,0,0,0
+control,late,130,2730,4094870,2730,0,2730,0
+control,locate,130,2730,4094870,0,0,0,0
+control,original,130,2730,4094870,0,0,0,0
+control,split,130,2730,4094870,0,0,0,0
+control,trust,130,2730,4094870,2730,0,2730,0

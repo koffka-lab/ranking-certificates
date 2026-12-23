@@ -2,9 +2,9 @@
 
 This repository checks how many additional questions a reviewer needs to establish a fixed ranking when earlier pairwise answers can be wrong. Repeating the same question returns the same answer. The audit must retain every assignment consistent with the allowed number of wrong answers, including those that imply a tie.
 
-## Experiment index
+## What is available
 
-Start with the [experiment guide](EXPERIMENTS.md). The root scripts run independently. The [experiment sources](experiments/) preserve the study's Python implementations and CUDA kernels. The [aggregate tables](aggregates/) report grouped outcomes for the experiments in the article and supplement. Archive-dependent scripts require separately controlled inputs.
+The eight core Python modules implement acquisition, the policies, search, synthetic experiments and grouped replay. [Experiment guide](EXPERIMENTS.md) maps the additional results to the article and supplement. [Aggregate checks](check_tables.py) validate the grouped comparisons across the studies. No participant-level data, raw measurement pipelines or controlled verification files are in this repository.
 
 ## Run the checks
 
@@ -16,9 +16,10 @@ python replay.py
 python example.py
 python boards.py
 python boundary.py
+python check_tables.py
 ```
 
-The first two checks enumerate synthetic histories and recalculate worst-case depths for abstract decision problems. The remaining checks use synthetic examples only. The five-view enumeration considers all 33,554,432 masks and needs more memory than the other tests.
+The first two checks enumerate synthetic histories and recalculate worst-case depths for abstract decision problems. The next three use synthetic examples only. The final script verifies the file checksums, recomputes summary comparisons and checks consistency across the aggregate tables. The five-view enumeration considers all 33,554,432 masks and needs more memory than the other tests.
 
 ## Guide to the files
 
@@ -42,8 +43,8 @@ The first such loss in this family occurs at nine views. The [worked example](ex
 
 [Data dictionary](DATA.md) describes every input. The [profile histogram](profiles.csv) uses only integer game parameters, abstract output classes and frequencies. It contains no subject or audit keys. The reader can recompute the worst-case budgets without access to biometric recordings. The observed simulated trajectory lengths and sensitivity counts are supplied as aggregates. Rebuilding nominations or individual reviewer transcripts from those summaries is outside the scope of this package.
 
-The five root checks require no identities, signals, trial metadata, linkage keys, individual predictions, reviewer records or network access. The algorithms assume a specified acquisition and explicit error limits. A successful calculation cannot establish that a deployment meets those limits.
+The public-facing calculations require no identities, signals, trial metadata, linkage keys, individual predictions, reviewer records or network access. The algorithms assume a specified acquisition and explicit error limits. A successful calculation cannot establish that a deployment meets those limits.
 
 ## Reproducibility
 
-The reference runs used Python 3.12.14 and NumPy 2.3.5. For a reproducible citation, record the full commit hash and the file or table of interest. The supplied checks perform no training or downloading. Code generation and numerical checks used OpenAI Codex.
+The reference runs used Python 3.12.14 and NumPy 2.3.5. For a reproducible citation, record the full commit hash and the file or table of interest. The scripts perform no training or downloading. Code generation and numerical checks used OpenAI Codex.

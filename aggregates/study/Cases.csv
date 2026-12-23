@@ -1,0 +1,9 @@
+tier,design,Rows,errors,C,A,F,adaptive,fixed
+linked,deny8,96,768,87422,,,,
+linked,move16,96,1536,72881,0,0,0,0
+linked,ordinary,384,2688,324791,233,233,199,200
+linked,target,11,51,13930,77,84,42,48
+strict,deny8,32,256,24294,,,,
+strict,move16,32,512,19623,0,0,0,0
+strict,ordinary,128,896,91357,77,77,70,71
+strict,target,3,18,3039,21,25,17,19

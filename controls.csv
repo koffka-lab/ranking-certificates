@@ -1,0 +1,9 @@
+check,design,ambiguous,winner,order
+gap,ordinary,84,83,67
+gap,targeted,375,372,303
+move,ordinary,84,84,67
+move,targeted,375,375,303
+relax,ordinary,84,84,84
+relax,targeted,375,375,367
+exact,ordinary,84,84,84
+exact,targeted,375,375,368

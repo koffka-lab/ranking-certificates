@@ -1,0 +1,9 @@
+source,q,radius,alternatives,panel_order,panel_reversal,panel_leaders,pooled_order,pooled_reversal,pooled_leaders
+gazenear,4,4,37120,14883,33,2187,0,0,0
+gazenear,4,7,1187840,674938,1856,116572,326,2,0
+gazelater,4,4,13312,8477,106,4123,1949,393,0
+gazelater,4,7,425984,337992,6257,192354,85854,24685,0
+vrnear,4,4,48000,17155,43,6381,12226,0,0
+vrnear,4,7,1536000,785108,2304,329715,571335,0,0
+gazeeight,8,8,74240,48740,262,16596,0,0,0
+vreight,8,8,96000,46268,125,14475,0,0,0

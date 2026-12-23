@@ -1,0 +1,5 @@
+rule,b,Rows,optimum,family_greedy,assignment_greedy,best_per_person,gap
+opposite,4,12,1305,1305,1305,1305,0
+opposite,7,12,2328,2328,2328,2328,0
+primary,4,12,1305,1305,1305,1305,0
+primary,7,12,2328,2328,2328,2328,0
