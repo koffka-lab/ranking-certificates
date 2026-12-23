@@ -7,23 +7,35 @@ def surplus(s,G):
     v=[s[i]for i in G]
     return sum(v)-max(v)
 def formula(s,u,g,p,old=False):
-    groups=[tuple(i for i,k in enumerate(g)if k==j)for j in sorted(set(g))]
-    P=next(t for t in groups if p in t)
-    Q=[i for i in range(len(s))if i not in P]
+    """One pivot, one pass over labels plus linear reductions."""
+    groups={}
+    for i,label in enumerate(g):
+        groups.setdefault(label,[]).append(i)
+    P=tuple(groups[g[p]])
+    Q=[i for i,label in enumerate(g) if label!=g[p]]
     if not Q:return 0,None,0,None
-    G=max(groups,key=lambda J:surplus(s,J));R=surplus(s,G)
-    h=min(max(s[j]for j in Q),max(0,u[p]-s[p]+1))
-    w=[max(0,x-h)for x in s];w[p]=s[p]if old else 1
-    d=sum(min(s[i],h)for i in range(len(s))if i!=p)-h
-    rp=surplus(s,P);gain=min(R,max(rp,d+surplus(w,P)))
+    # Match the previous tie convention (least label at maximum surplus).
+    reserve={label:surplus(s,indices) for label,indices in groups.items()}
+    R=max(reserve.values())
+    chosen=min(k for k,v in reserve.items() if v==R)
+    G=tuple(groups[chosen])
+    h=min(max(s[j] for j in Q),max(0,u[p]-s[p]+1))
+    w=[max(0,x-h) for x in s]
+    w[p]=s[p] if old else 1
+    d=sum(min(s[i],h) for i in range(len(s)) if i!=p)-h
+    rp=reserve[g[p]]
+    gain=min(R,max(rp,d+surplus(w,P)))
     return sum(s)-1-gain,(P if rp>=gain else G),h,P
+
+
 def adaptive(s,u,y,g):
+    """Expected linear time for hashable indexed class labels. First pivot wins."""
     if len(set(g))<2:return 0,None
-    cand=[i for i,b in enumerate(y)if b==max(y)]
-    sols=[formula(s,u,g,p)for p in cand]
-    assert len({a for a,G,h,P in sols})==1
-    a,G,h,P=sols[0]
-    return a,(cand[0],G,h,P)
+    pivot=max(range(len(y)),key=y.__getitem__)
+    a,G,h,P=formula(s,u,g,pivot)
+    return a,(pivot,G,h,P)
+
+
 def fixed(s,u,g):
     if len(set(g))<2:return (0,)*len(s)
     plans=[]
@@ -33,6 +45,7 @@ def fixed(s,u,g):
             if all(a<=b for a,b in zip(z,u)):plans.append(z)
     return min(plans,key=lambda z:(sum(z),z))
 def evaluate(s,u,y,g):
+    """Diagnostic only. Includes batch search and all legacy pivot estimates."""
     if len(set(g))<2:return 0,0,0
     a,_=adaptive(s,u,y,g)
     return a,sum(fixed(s,u,g)),max(formula(s,u,g,i,True)[0] for i in range(len(s)))
@@ -48,7 +61,7 @@ def act(s,u,y,g,available,B,fixed_order=False):
     a,plan=adaptive(s,u,y,g)
     if not a:return [],0
     lists=[list(t)for t in available]
-    z=fixed(s,u,g)
+    z=fixed(s,u,g) if fixed_order else ()
     sequence=[(coord,j)for j,t in enumerate(z)for coord in lists[j][:t]]
     seq=[];r=s;yes=0
     while conflict(r,g):

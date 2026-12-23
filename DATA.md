@@ -31,3 +31,7 @@ The first two rows describe different decisions on the same gait audits. The thr
 ## Access to underlying releases
 
 The main analyses used [GaitRec](https://doi.org/10.6084/m9.figshare.c.4788012) and [GazeBase](https://doi.org/10.6084/m9.figshare.12912257.v3). The separate register illustration used [Heartprint](https://doi.org/10.6084/m9.figshare.20105354.v3). Consult each source for its own license and access conditions. This repository contains no recordings or individual features. Estimates of actual reviewer error rates or human time cannot be obtained from simulations.
+
+## Nine-view validation
+
+[ECG.md](ECG.md) defines the held-out aggregates and explains how to reproduce the decision costs. The ECG response schedules and people are separate from the earlier development profiles.

@@ -4,7 +4,7 @@ This repository checks how many additional questions a reviewer needs to establi
 
 ## What is available
 
-The eight core Python modules implement acquisition, the policies, search, synthetic experiments and grouped replay. [Experiment guide](EXPERIMENTS.md) maps the additional results to the article and supplement. [Aggregate checks](check_tables.py) validate the grouped comparisons across the studies. The [source guide](REPLAY.md) explains how the [192 experiment scripts and nine CUDA kernels](experiments/) fit together. Replaying the empirical studies requires separate controlled inputs. Participant data and verification archives stay outside this repository.
+The original eight core Python modules implement acquisition, the policies, search, synthetic experiments and grouped replay. [Experiment guide](EXPERIMENTS.md) maps the additional results to the article and supplement. [Aggregate checks](check_tables.py) validate the grouped comparisons across the studies. The [source guide](REPLAY.md) explains how the [192 experiment scripts and nine CUDA kernels](experiments/) fit together. Replaying the empirical studies requires separate controlled inputs. Participant data and verification archives stay outside this repository.
 
 ## Run the checks
 
@@ -18,9 +18,18 @@ python boards.py
 python boundary.py
 python check_tables.py
 python check_sources.py
+python test_solver.py
+python check_ecg.py
+python count_limits.py
 ```
 
-The first two checks enumerate synthetic histories and recalculate worst-case depths for abstract decision problems. The next three use synthetic examples only. The sixth script verifies file checksums and compares the aggregate tables. The final script checks all experiment sources, compiles Python code and tests directory configuration. The five-view enumeration considers all 33,554,432 masks and needs more memory than the other tests.
+The first two checks enumerate synthetic histories and recalculate worst-case depths for abstract decision problems. The next three use synthetic examples only. The sixth script verifies file checksums and compares the aggregate tables. The seventh command checks source integrity, compiles Python code and tests directory configuration. The eighth and ninth commands check the single-pivot solver and recompute adaptive depths and batch costs for the ECG validation. The last command checks the best and worst Count tie choices on the new profiles. The five-view enumeration considers all 33,554,432 masks and needs more memory than the other tests.
+
+## Reliability and follow-up cost
+
+The exact bound applies after acquisition. A saving in worst-case depth does not establish a reduction in end-to-end review. [The ECG protocol](ECG-protocol.md) separates a new subject-disjoint test from the 256 development bins. [The new rule](tie_rule.py) was chosen after exploring tie policies on those earlier bins. [The analysis](ECG.md) reports outcomes including failures after violating the cap.
+
+Use `policy.adaptive(s,u,y,g)` for the exact initial cost and plan. It selects the first largest positive count and groups indexed output labels in one pass. Time and auxiliary storage are linear in slots with constant-time label lookup. This excludes determining the output labels, extracting candidate assignments and evaluating the batch. The diagnostic `evaluate` still compares legacy formulas at every pivot. The independent recursive search can be expensive.
 
 ## Guide to the files
 

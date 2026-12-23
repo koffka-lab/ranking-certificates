@@ -2,6 +2,10 @@
 
 The root experiments run offline. The [source guide](REPLAY.md) connects them to the full [experiment implementations](experiments/) and documents which analyses require additional evidence. The root scripts reproduce the finite tests, the nine-view separation, the small-board checks, the six-view authentication example and the cost calculations for grouped empirical profiles. The [data dictionary](DATA.md) defines profile weights, capacities, targets and frequencies.
 
+## Current submission
+
+The core tests cover exact resolution costs, gait, gaze and allowance sensitivity. See the [additional ECG study](ECG.md) for the frozen tie rule and correlated errors. The earlier authentication, register and source-protection studies remain available as exploratory material. They use different assumptions and do not support the core theorem.
+
 ## Scope of the comparison
 
 Question counts are from simulated reviewers. Columns A and B give optimal worst-case additional question counts for adaptive and batch review. An actual answer path can use fewer questions. The same people can contribute to several tables. These counts are descriptive. Neither their rows nor sums over them represent independent participants.

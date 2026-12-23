@@ -1,0 +1,7 @@
+target,n,initial,multiple,disputed,A,indexed,weighted,B,index_loss,weight_loss,actual,actual_index,actual_weight,actual_fixed,exact_less,exact_more
+bounded_direction,8910,18420444,5832,1268,6435,6435,6435,6435,0,0,3138,3247,3459,3019,253,0
+bounded_panel,495,1023358,324,297,1516,1516,1516,1516,0,0,736,761,812,711,57,0
+bounded_pooled,495,1023358,324,33,171,171,171,171,0,0,82,87,87,82,3,0
+challenge_direction,2160,5762772,2160,767,4965,4976,4974,4965,11,9,1727,854,832,992,0,338
+challenge_panel,120,320154,120,117,904,904,904,904,0,0,384,169,127,183,0,96
+challenge_pooled,120,320154,120,17,116,117,117,116,1,1,45,21,19,23,0,9
