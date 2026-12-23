@@ -1,6 +1,6 @@
 # Experiment guide
 
-The public experiments run offline. The root scripts reproduce the finite tests, the nine-view separation, the small-board checks, the six-view authentication example and the cost calculations for grouped empirical profiles. The [data dictionary](DATA.md) defines profile weights, capacities, targets and frequencies.
+The root experiments run offline. The [source guide](REPLAY.md) connects them to the full [experiment implementations](experiments/) and documents which analyses require additional evidence. The root scripts reproduce the finite tests, the nine-view separation, the small-board checks, the six-view authentication example and the cost calculations for grouped empirical profiles. The [data dictionary](DATA.md) defines profile weights, capacities, targets and frequencies.
 
 ## Scope of the comparison
 

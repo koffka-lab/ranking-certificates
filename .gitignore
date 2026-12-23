@@ -1,0 +1,24 @@
+# Keep generated files and controlled inputs out of commits.
+/experiments/**
+!/experiments/**/
+!/experiments/**/*.py
+!/experiments/**/*.ptx
+*.zip
+*.rar
+*.npz
+*.npy
+*.hdf5
+*.xlsx
+*.edf
+*.mat
+*.pt
+*.pth
+*.pkl
+*.dat
+*.pdf
+*.log
+*.pyc
+.env
+.env.*
+__pycache__/
+.venv/

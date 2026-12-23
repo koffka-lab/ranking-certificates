@@ -1,0 +1,38 @@
+.visible .entry topnom(.param .u64 vals,.param .u64 indx,.param .u32 w,.param .u32 count){
+.reg .u64 a,z,offset;
+.reg .u32 row,block,tx,idx,n,m,j,winner,last;
+.reg .f32 v,best;
+.reg .pred done,gt,tie,again;
+ld.param.u64 a,[vals];
+ld.param.u64 z,[indx];
+ld.param.u32 n,[w];
+ld.param.u32 m,[count];
+mov.u32 block,%ctaid.x;
+mov.u32 tx,%tid.x;
+mad.lo.u32 row,block,128,tx;
+setp.ge.u32 done,row,m;
+@done ret;
+mul.lo.u32 idx,row,n;
+mul.wide.u32 offset,idx,4;
+add.u64 a,a,offset;
+mul.wide.u32 offset,row,8;
+add.u64 z,z,offset;
+mov.u32 winner,0;
+mov.u32 last,0;
+ld.global.f32 best,[a];
+mov.u32 j,1;
+LOOP_TOP:
+add.u64 a,a,4;
+ld.global.f32 v,[a];
+setp.gt.f32 gt,v,best;
+setp.ge.f32 tie,v,best;
+@gt mov.f32 best,v;
+@gt mov.u32 winner,j;
+@tie mov.u32 last,j;
+add.u32 j,j,1;
+setp.lt.u32 again,j,n;
+@again bra LOOP_TOP;
+st.global.u32 [z],winner;
+st.global.u32 [z+4],last;
+ret;
+}

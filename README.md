@@ -4,7 +4,7 @@ This repository checks how many additional questions a reviewer needs to establi
 
 ## What is available
 
-The eight core Python modules implement acquisition, the policies, search, synthetic experiments and grouped replay. [Experiment guide](EXPERIMENTS.md) maps the additional results to the article and supplement. [Aggregate checks](check_tables.py) validate the grouped comparisons across the studies. No participant-level data, raw measurement pipelines or controlled verification files are in this repository.
+The eight core Python modules implement acquisition, the policies, search, synthetic experiments and grouped replay. [Experiment guide](EXPERIMENTS.md) maps the additional results to the article and supplement. [Aggregate checks](check_tables.py) validate the grouped comparisons across the studies. The [source guide](REPLAY.md) explains how the [192 experiment scripts and nine CUDA kernels](experiments/) fit together. Replaying the empirical studies requires separate controlled inputs. Participant data and verification archives stay outside this repository.
 
 ## Run the checks
 
@@ -17,9 +17,10 @@ python example.py
 python boards.py
 python boundary.py
 python check_tables.py
+python check_sources.py
 ```
 
-The first two checks enumerate synthetic histories and recalculate worst-case depths for abstract decision problems. The next three use synthetic examples only. The final script verifies the file checksums, recomputes summary comparisons and checks consistency across the aggregate tables. The five-view enumeration considers all 33,554,432 masks and needs more memory than the other tests.
+The first two checks enumerate synthetic histories and recalculate worst-case depths for abstract decision problems. The next three use synthetic examples only. The sixth script verifies file checksums and compares the aggregate tables. The final script checks all experiment sources, compiles Python code and tests directory configuration. The five-view enumeration considers all 33,554,432 masks and needs more memory than the other tests.
 
 ## Guide to the files
 
@@ -43,7 +44,7 @@ The first such loss in this family occurs at nine views. The [worked example](ex
 
 [Data dictionary](DATA.md) describes every input. The [profile histogram](profiles.csv) uses only integer game parameters, abstract output classes and frequencies. It contains no subject or audit keys. The reader can recompute the worst-case budgets without access to biometric recordings. The observed simulated trajectory lengths and sensitivity counts are supplied as aggregates. Rebuilding nominations or individual reviewer transcripts from those summaries is outside the scope of this package.
 
-The public-facing calculations require no identities, signals, trial metadata, linkage keys, individual predictions, reviewer records or network access. The algorithms assume a specified acquisition and explicit error limits. A successful calculation cannot establish that a deployment meets those limits.
+The seven root checks require no identities, signals, trial metadata, linkage keys, individual predictions, reviewer records or network access. The algorithms assume a specified acquisition and explicit error limits. A successful calculation cannot establish that a deployment meets those limits.
 
 ## Reproducibility
 
