@@ -59,3 +59,7 @@ The first such loss in this family occurs at nine views. The [worked example](ex
 [Data dictionary](DATA.md) describes every input. The [profile histogram](profiles.csv) uses only integer game parameters, abstract output classes and frequencies. It contains no subject or audit keys. The reader can recompute the worst-case budgets without access to biometric recordings. The observed simulated trajectory lengths and sensitivity counts are supplied as aggregates. Rebuilding nominations or individual reviewer transcripts from those summaries is outside the scope of this package.
 
 The eleven root checks require no identities, signals, trial metadata, linkage keys, individual predictions, reviewer records or network access. The algorithms assume a specified acquisition and explicit error limits. A successful calculation cannot establish that a deployment meets those limits.
+
+## Author declaration
+
+AI use: None.
