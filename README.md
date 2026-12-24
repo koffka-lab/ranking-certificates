@@ -21,15 +21,20 @@ python check_sources.py
 python test_solver.py
 python check_ecg.py
 python count_limits.py
+python test_grouping.py
 ```
 
-The first two checks enumerate synthetic histories and recalculate worst-case depths for abstract decision problems. The next three use synthetic examples only. The sixth script verifies file checksums and compares the aggregate tables. The seventh command checks source integrity, compiles Python code and tests directory configuration. The eighth and ninth commands check the single-pivot solver and recompute adaptive depths and batch costs for the ECG validation. The last command checks the best and worst Count tie choices on the new profiles. The five-view enumeration considers all 33,554,432 masks and needs more memory than the other tests.
+The first two checks enumerate synthetic histories and recalculate worst-case depths for abstract decision problems. The next three use synthetic examples only. The sixth script verifies file checksums and compares the aggregate tables. The seventh command checks source integrity, compiles Python code and tests directory configuration. The eighth and ninth commands check the single-pivot solver and recompute adaptive depths and batch costs for the ECG validation. The tenth command checks the best and worst Count tie choices on the new profiles. The eleventh tests grouping, abstention, large slot indices and consistency of the new aggregate tables. The five-view enumeration considers all 33,554,432 masks and needs more memory than the other tests.
 
 ## Reliability and follow-up cost
 
 The exact bound applies after acquisition. A saving in worst-case depth does not establish a reduction in end-to-end review. [The ECG protocol](ECG-protocol.md) separates a new subject-disjoint test from the 256 development bins. [The new rule](tie_rule.py) was chosen after exploring tie policies on those earlier bins. [The analysis](ECG.md) reports outcomes including failures after violating the cap.
 
 Use `policy.adaptive(s,u,y,g)` for the exact initial cost and plan. It selects the first largest positive count and groups indexed output labels in one pass. Time and auxiliary storage are linear in slots with constant-time label lookup. This excludes determining the output labels, extracting candidate assignments and evaluating the batch. The diagnostic `evaluate` still compares legacy formulas at every pivot. The independent recursive search can be expensive.
+
+## When grouping is available
+
+The [grouping controls](GROUPING.md) retain visit-local recording membership without disclosing cross-visit matches. They compare full, partial and corrupted grouping, report a separate cost for independently checking the allowance and supply the [five-redirection error breakdown](ecg_paid.csv). The [reconstruction API](GROUPING.md#reconstruction-api) documents abstention and wide slot indices.
 
 ## Guide to the files
 
@@ -41,7 +46,7 @@ Use `policy.adaptive(s,u,y,g)` for the exact initial cost and plan. It selects t
 | What changes when the error allowance increases? | [gait.csv](gait.csv) contains aggregate results by design and target for main Tables V and VI. |
 | Which comparisons settle without another question? | [controls.csv](controls.csv) groups decisions for the four checks in main Table IV. |
 | Can synthetic examples test the structure of the proofs? | [boards.py](boards.py) checks localization on small boards. [boundary.py](boundary.py) tests the separate authentication problem and the six-view obstruction. |
-| How do the two registration schedules compare? | [swaps.csv](swaps.csv) gives paired decision counts for the separate register model in Supplement Table XXXI. |
+| How do the two registration schedules compare? | [swaps.csv](swaps.csv) gives paired decision counts for the separate exploratory register study. |
 
 ## Synthetic result
 
@@ -53,4 +58,4 @@ The first such loss in this family occurs at nine views. The [worked example](ex
 
 [Data dictionary](DATA.md) describes every input. The [profile histogram](profiles.csv) uses only integer game parameters, abstract output classes and frequencies. It contains no subject or audit keys. The reader can recompute the worst-case budgets without access to biometric recordings. The observed simulated trajectory lengths and sensitivity counts are supplied as aggregates. Rebuilding nominations or individual reviewer transcripts from those summaries is outside the scope of this package.
 
-The seven root checks require no identities, signals, trial metadata, linkage keys, individual predictions, reviewer records or network access. The algorithms assume a specified acquisition and explicit error limits. A successful calculation cannot establish that a deployment meets those limits.
+The eleven root checks require no identities, signals, trial metadata, linkage keys, individual predictions, reviewer records or network access. The algorithms assume a specified acquisition and explicit error limits. A successful calculation cannot establish that a deployment meets those limits.

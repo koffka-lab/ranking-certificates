@@ -7,7 +7,7 @@ is an additional check of the comparator, separate from measured data.
 from functools import cache
 from itertools import product
 import numpy as np
-from acquisition import Paid, collect, crosses
+from acquisition import Paid, collect, crosses, decode_slots
 from certificates import canonical, closed_form, search, batch_search
 from policy import act
 
@@ -38,7 +38,7 @@ def labelled_game():
     # For reverse probes in panels 0..4 one of the methods nominates
     # slot j and the other nominates a spare (5). All other results tie.
     for key,cost in maps.items():
-        x = np.frombuffer(key,'u1')
+        x = decode_slots(key,q).ravel()
         i = int(x[0])
         assert np.all(x[1:]==0)
         h0 = sum(i == (j if j < 3 else 5) for j in range(5))

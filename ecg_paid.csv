@@ -1,0 +1,7 @@
+errors,cases,panel_correct,panel_open,panel_false,pooled_correct,pooled_open,pooled_false
+5,4,0,4,0,4,0,0
+6,9,0,9,0,8,1,0
+7,8,2,6,0,8,0,0
+8,16,1,15,0,15,1,0
+9,25,1,0,24,22,0,3
+10,58,6,0,52,52,0,6

@@ -21,6 +21,8 @@ def orders(T,N):
 def reconstruct(B,P,N):
     k,_=ac.collect(B,Q,P)
     W=ac.crosses(B.X,Q,k)
+    if not W:
+        return [],((),(),(),[])
     maps=[]
     targets=[]
     for key,cost in W.items():
@@ -112,10 +114,12 @@ def simulate(path,output):
                     info.update(n=1,initial=initial,paid_errors=int(((B.X>=0)&(B.X!=T)).sum()))
                     for idx,name in enumerate(('panel','pooled')):
                         decision={f[idx] for f in cases}
-                        if len(decision)>1:info[name+'_open']+=1
+                        if len(decision)!=1:info[name+'_open']+=1
                         elif ref[idx] in decision:info[name+'_right']+=1
                         else:info[name+'_false']+=1
                 if 4<change<10:continue
+                if not cases:
+                    raise ValueError("Abstained on a bounded control. Check the supplied archive.")
                 assert ref in cases
                 for j,values in enumerate(zip(*cases)):
                     target=('challenge' if change==10 else 'bounded')+'_'+('panel'if j==0 else 'pooled'if j==1 else 'direction')

@@ -38,6 +38,15 @@ def collect(B,q,P,k=None):
         if len(counts)==2*q-1 and k is None:k=sorted(counts)[q-1]
     return k,counts
 def crosses(X,q,k):
+    """Feasible keys and disagreement costs. An empty dict means abstain.
+
+    Keys are opaque. Use decode_slots or maps rather than assuming a width.
+    The partial-roster model requires at least one spare on each side.
+    """
+    if q<2 or X.ndim!=3 or X.shape[0]!=q*q:
+        raise ValueError("Expected q squared panels and q >= 2")
+    if not 0<k<min(X.shape[1:]):
+        return {}
     pos=X==1
     valid={};back={}
     for e in range(q*q):
@@ -53,15 +62,26 @@ def crosses(X,q,k):
         if any(anchor.keys()!=valid[i*q+x].keys()or back[i*q+j].keys()!=back[x*q+j].keys() for x in range(q)):continue
         L=[[back[x*q+j][v]for v in V]for x in range(q)]
         R=[[valid[i*q+y][u]for u in U]for y in range(q)]
-        slots=np.asarray(L+R,'u1')
+        slots=np.asarray(L+R,dtype=np.intp)
         slots=slots[:,np.argsort(slots[0])]
-        key=slots.tobytes()
+        # Preserve one-byte historical keys. A tagged wide key has
+        # length 1 modulo 2*q, disjoint from every historical key.
+        key=(slots.astype('u1').tobytes() if slots.max()<256
+             else b'W'+slots.astype('<i8').tobytes())
         if key in results:continue
         labels=X[np.arange(q*q).reshape(q,q,1),slots[:q,None,:],slots[None,q:,:]]
         c=total+int((labels==0).sum())-int((labels==1).sum())
         if c<q:results[key]=c
-    assert results
     return results
+def decode_slots(key,q):
+    if q<2 or not key:
+        raise ValueError("Empty assignment or invalid view count")
+    if len(key)%(2*q)==0:
+        return np.frombuffer(key,dtype='u1').reshape(2*q,-1)
+    if key[:1]==b'W' and len(key)>1 and (len(key)-1)%(16*q)==0:
+        return np.frombuffer(key,dtype='<i8',offset=1).reshape(2*q,-1)
+    raise ValueError("Unrecognized assignment encoding")
+
 def maps(key,q):
-    V=np.frombuffer(key,dtype='u1').reshape(2*q,-1)
+    V=decode_slots(key,q)
     return tuple(tuple(sorted(zip(x.tolist(),y.tolist())))for x in V[:q]for y in V[q:])

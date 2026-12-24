@@ -4,7 +4,7 @@ The [experiments directory](experiments/) contains 192 Python source files and n
 
 ## What runs without biometric data
 
-With Python 3.12 and the packages in [requirements.txt](requirements.txt), run the ten commands in the [README](README.md). The first six exercise the synthetic and aggregate checks. The seventh verifies the experiment inventory, normalizes Windows line endings for checksums, compiles each script, checks the PTX fragments and tests directory configuration using temporary folders. The eighth and ninth commands test the current solver and new ECG results. The tenth checks Count tie sensitivity. Compilation alone cannot validate an empirical result.
+With Python 3.12 and the packages in [requirements.txt](requirements.txt), run the eleven commands in the [README](README.md). The first six exercise the synthetic and aggregate checks. The seventh verifies the experiment inventory, normalizes Windows line endings for checksums, compiles each script, checks the PTX fragments and tests directory configuration using temporary folders. The eighth and ninth commands test the current solver and new ECG results. The tenth checks Count tie sensitivity. The eleventh checks [grouping and error accounting](GROUPING.md). Compilation alone cannot validate an empirical result.
 
 The repository contains no recordings, biometric templates, subject-level scores, record keys, review transcripts or verification archive. Never put them in a checkout. Use a fresh, access-controlled workspace for evidence, scratch space and measurement output. All reviewers in these experiments were simulated.
 
