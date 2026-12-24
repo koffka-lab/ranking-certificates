@@ -17,6 +17,12 @@ The groups are anonymous recording labels, permuted separately for each visit. T
 - The fields initial and cross count distinct acquired answers. The field errors counts disagreements at initial acquisition. The field board counts all possible entries. The fields inspections and passed describe a separate simulated custodian check on the fixed initial transcript. The checker privately compares distinct entries in panel, row and column order against the reference, stopping when the accumulated errors exceed the allowance or when accumulated errors plus uninspected answers cannot exceed it. Only the pass bit would be disclosed. This model requires independent correctness and counts comparisons, not human time. It does not establish a bound for later answers.
 - [ecg_paid.csv](ecg_paid.csv) splits the five-redirection cases by acquired errors. Sum rows through eight and from nine upward to recover the two strata of the initial-decision table. Do not add these rows to the parent arm.
 
+## Ungrouped comparison on the same 480 cases
+
+For one to four ECG redirections, allowing one unreliable view and ignoring grouping produced the same totals. Both yielded 183 correct panel decisions, 297 open cases and zero false certificates. The safeguard avoided the errors caused by trusting corrupted groups. It certified no additional rankings over the ungrouped baseline in this comparison.
+
+To match denominators, compare the bounded `altered_unknown` row in [group_results.csv](group_results.csv) with the sum of rows 1 through 4 in [ecg_boundary.csv](ecg_boundary.csv). The bounded `none` row also includes 15 clean controls, all correct, which explains its total of 198 correct decisions.
+
 ## Checks
 
 Run `python test_grouping.py` for synthetic controls, boundary tests and reconciliation across the published tables. Arithmetic alone cannot verify the measurements. With authorized offline evidence, run the following command from the source directory with three arguments.
